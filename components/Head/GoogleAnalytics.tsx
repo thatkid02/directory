@@ -12,10 +12,13 @@ type Props = {
 };
 
 export default function GoogleAnalytics({ id }: Props) {
+  const safeId = /^G-[A-Z0-9]+$/.test(id) ? id : '';
   return (
     <>
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />
-      <script dangerouslySetInnerHTML={{ __html: getAnalyticsScript(id) }} />
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${safeId}`} />
+      <script
+        dangerouslySetInnerHTML={{ __html: getAnalyticsScript(safeId) }}
+      />
     </>
   );
 }
